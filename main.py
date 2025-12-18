@@ -3,6 +3,15 @@ from types_def.config import PSOConfig
 from utils.functions import SphereFunction, RosenbrockFunction, RastriginFunction
 from utils.visualizer import PSOVisualizer
 from pso.optimizer import PSOOptimizer
+from pso.variants import CFPSOOptimizer, BinaryPSOOptimizer, HybridPSOOptimizer
+
+# Map command-line argument strings to Optimizer Classes
+OPTIMIZER_MAP = {
+    'standard': PSOOptimizer,
+    'cf': CFPSOOptimizer,
+    'binary': BinaryPSOOptimizer,
+    'hybrid': HybridPSOOptimizer
+}
 
 FUNCTION_MAP = {
     'sphere': SphereFunction,
@@ -29,6 +38,12 @@ def main():
         help='Display window (Default is always shown)'
     )
     
+    parser.add_argument(
+        '--variant', type=str, default='standard',
+        choices=['standard', 'cf', 'binary', 'hybrid'],
+        help='Choose PSO variant'
+    )
+    
     args = parser.parse_args()
 
     # New logic: Always show window. If output is provided, record to file.
@@ -51,9 +66,10 @@ def main():
         frames_per_step=8,
         stability_patience=0 if is_interactive else 15
     )
-
-
-    optimizer = PSOOptimizer(config, objective_func)
+    # Select the optimizer class based on user input
+    OptimizerClass = OPTIMIZER_MAP[args.variant]
+    
+    optimizer = OptimizerClass(config, objective_func)
     visualizer = PSOVisualizer(optimizer, config)
     
     # Always call show, and pass output_path for automatic recording handling
