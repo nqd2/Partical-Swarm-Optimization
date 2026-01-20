@@ -1,0 +1,28 @@
+Cell-free ISAC Beamforming PSO Results
+==================================================
+
+System Parameters:
+  M_t (APs): 2
+  N_t (Antennas/AP): 16
+  U (Users): 5
+  Min SINR: 10.0 dB
+  Max Power/AP: 1.0 W
+
+
+STANDARD PSO:
+  Final Cost: 282.057695
+  Sensing Power: 0.099072
+  SINR satisfied: False
+  Power satisfied: False
+
+LDW PSO:
+  Final Cost: 282.057628
+  Sensing Power: 0.099226
+  SINR satisfied: False
+  Power satisfied: False
+
+CONSTRICTION PSO:
+  Final Cost: 285.957525
+  Sensing Power: 0.125822
+  SINR satisfied: False
+  Power satisfied: False

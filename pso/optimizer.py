@@ -8,11 +8,10 @@ class PSOOptimizer:
         self.config = config
         self.objective_func = objective_func
         self.swarm: List[Particle] = [Particle(config) for _ in range(config.n_particles)]
-        
+
         self.global_best_pos = np.array([float('inf'), float('inf')])
         self.global_best_val = float('inf')
-        
-        # Init Evaluation
+
         self._evaluate_swarm()
 
     def _evaluate_swarm(self):
@@ -34,19 +33,16 @@ class PSOOptimizer:
         
         # 2. Reset Global Best temporarily to infinity (to search from scratch)
         self.global_best_val = float('inf')
-        
-        # 3. --- FIX WRONG CONVERGENCE BUG ---
-        # Force particles to forget old achievements (pBest) because landscape has changed
+
+        # 3. Force particles to forget old achievements (pBest) because landscape has changed
         for p in self.swarm:
-            # Reset best value to infinity
             p.best_value = float('inf')
-            # Reset best position to current position (to start exploring again)
             p.best_position = p.position.copy()
-            
+
             # Re-evaluate immediately at current position with NEW objective function
             # Without this step, particles will be out of sync for 1 step
             p.evaluate(self.objective_func)
-            
+
             # Update GBest immediately
             if p.best_value < self.global_best_val:
                 self.global_best_val = p.best_value
@@ -71,14 +67,14 @@ class PSOOptimizer:
             if particle.best_value < self.global_best_val:
                 self.global_best_val = particle.best_value
                 self.global_best_pos = particle.best_position.copy()
-        
+
         # 2. Move
         positions = []
         for particle in self.swarm:
             particle.update_velocity(self.global_best_pos)
             particle.move()
             positions.append(particle.position)
-            
+
         return np.array(positions)
 
     def get_global_best(self):

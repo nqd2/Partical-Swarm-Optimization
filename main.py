@@ -18,12 +18,10 @@ def main():
         choices=['sphere', 'rosenbrock', 'rastrigin', 'mouse_click'],
         help='Choose running mode'
     )
-    # Optional output parameter
     parser.add_argument(
         '--output', type=str, default=None,
         help='GIF filename to save (e.g., result.gif)'
     )
-    # View parameter (Default is always True, this flag is just for clarity)
     parser.add_argument(
         '--view', action='store_true',
         help='Display window (Default is always shown)'
@@ -31,15 +29,13 @@ def main():
     
     args = parser.parse_args()
 
-    # New logic: Always show window. If output is provided, record to file.
     output_path = args.output
-    
-    # Init
+
     FuncClass = FUNCTION_MAP[args.func]
     objective_func = FuncClass(dim=2)
-    
+
     is_interactive = (args.func == 'mouse_click')
-    
+
     config = PSOConfig(
         func_name=args.func,
         n_particles=30,
@@ -52,11 +48,9 @@ def main():
         stability_patience=0 if is_interactive else 15
     )
 
-
     optimizer = PSOOptimizer(config, objective_func)
     visualizer = PSOVisualizer(optimizer, config)
-    
-    # Always call show, and pass output_path for automatic recording handling
+
     visualizer.show(output_path=output_path)
 
 if __name__ == "__main__":

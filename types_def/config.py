@@ -13,8 +13,6 @@ class PSOConfig:
     trail_length: int = 20
     frames_per_step: int = 10
     stability_patience: int = 15
-    
-    # --- NEW: Store current running mode name ---
     func_name: str = 'sphere' 
 
     def __post_init__(self):
